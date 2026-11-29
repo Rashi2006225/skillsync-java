@@ -1,0 +1,6 @@
+target/
+.idea/
+*.iml
+.env
+# MongoDB credentials - NEVER commit
+src/main/resources/mongo-credentials.properties
