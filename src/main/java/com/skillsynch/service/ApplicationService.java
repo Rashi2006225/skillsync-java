@@ -21,23 +21,21 @@ import java.util.List;
 
 public class ApplicationService {
 
-    /**
-     * One row of the company's applicant list.
-     */
+    /** One row of the company's applicant list. */
     public record Applicant(Application application, Student student) {
     }
 
-    /**
-     * One opportunity as a student sees it.
-     */
+    /** One opportunity as a student sees it. */
     public record OpportunityCard(Opportunity opportunity, String companyName,
                                   MatchResult result, boolean applied) {
     }
 
-    /**
-     * One row of "My applications".
-     */
+    /** One row of "My applications". */
     public record MyApplication(Application application, String title, String companyName) {
+    }
+
+    /** One row of the company's "Shortlisted" list. */
+    public record ShortlistedRow(Application application, Student student, Opportunity opportunity) {
     }
 
     private final ApplicationRepository applicationRepository = new ApplicationRepository();
@@ -46,9 +44,7 @@ public class ApplicationService {
     private final CompanyRepository companyRepository = new CompanyRepository();
     private final MatchingService matchingService = new MatchingService();
 
-    /**
-     * Student applies. The match score at this moment is saved with the application.
-     */
+    /** Student applies. The match score at this moment is saved with the application. */
     public Application apply(ObjectId studentUserId, ObjectId opportunityId) {
         Student student = studentRepository.findByUserId(studentUserId)
                 .orElseThrow(() -> new IllegalArgumentException("Create your profile first"));
@@ -92,9 +88,7 @@ public class ApplicationService {
                 .orElse(new ArrayList<>());
     }
 
-    /**
-     * Open opportunities with this student's match score, best first.
-     */
+    /** Open opportunities with this student's match score, best first. */
     public List<OpportunityCard> browseOpportunities(ObjectId studentUserId) {
         Student student = studentRepository.findByUserId(studentUserId)
                 .orElseThrow(() -> new IllegalArgumentException("Create your profile first"));
@@ -131,9 +125,6 @@ public class ApplicationService {
         return rows;
     }
 
-    /**
-     * Company sees everyone who applied to its opportunity, highest match score first.
-     */
     /** Candidates of all this company's opportunities who are SHORTLISTED, in INTERVIEW or SELECTED. */
     public List<ShortlistedRow> listShortlisted(ObjectId companyUserId) {
         Company company = companyRepository.findByUserId(companyUserId)
@@ -154,6 +145,8 @@ public class ApplicationService {
                 y.application().getMatchScore(), x.application().getMatchScore()));
         return rows;
     }
+
+    /** Company sees everyone who applied to its opportunity, highest match score first. */
     public List<Applicant> listApplicants(ObjectId companyUserId, ObjectId opportunityId) {
         requireOwnedOpportunity(companyUserId, opportunityId);
 
@@ -167,9 +160,7 @@ public class ApplicationService {
         return result;
     }
 
-    /**
-     * Company shortlists, rejects or selects. Only valid status changes are allowed.
-     */
+    /** Company shortlists, interviews, selects or rejects. Only valid status changes are allowed. */
     public void updateStatus(ObjectId companyUserId, ObjectId applicationId, ApplicationStatus newStatus) {
         Application app = applicationRepository.findById(applicationId)
                 .orElseThrow(() -> new IllegalArgumentException("Application not found"));
