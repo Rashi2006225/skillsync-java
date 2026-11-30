@@ -2,15 +2,16 @@ package com.skillsynch.ui;
 
 import com.skillsynch.service.AdminManageService;
 import com.skillsynch.service.AdminService;
+import com.skillsynch.service.AdminSkillService;
 import com.skillsynch.service.ApplicationService;
 import com.skillsynch.service.AuthService;
 import com.skillsynch.service.CompanyService;
 import com.skillsynch.service.DashboardService;
 import com.skillsynch.service.OfferService;
 import com.skillsynch.service.OpportunityService;
+import com.skillsynch.service.ReportService;
 import com.skillsynch.service.ResumeService;
 import com.skillsynch.service.StudentService;
-
 
 /**
  * One shared instance of each service. They are created lazily because creating
@@ -25,9 +26,11 @@ public final class Services {
     private static OpportunityService opportunity;
     private static AdminService admin;
     private static AdminManageService adminManage;
+    private static AdminSkillService adminSkill;
     private static ResumeService resume;
     private static OfferService offer;
     private static DashboardService dashboard;
+    private static ReportService report;
 
     private Services() {
     }
@@ -81,6 +84,13 @@ public final class Services {
         return adminManage;
     }
 
+    public static synchronized AdminSkillService adminSkill() {
+        if (adminSkill == null) {
+            adminSkill = new AdminSkillService();
+        }
+        return adminSkill;
+    }
+
     public static synchronized ResumeService resume() {
         if (resume == null) {
             resume = new ResumeService();
@@ -100,5 +110,12 @@ public final class Services {
             dashboard = new DashboardService();
         }
         return dashboard;
+    }
+
+    public static synchronized ReportService report() {
+        if (report == null) {
+            report = new ReportService();
+        }
+        return report;
     }
 }

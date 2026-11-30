@@ -87,4 +87,14 @@ public class SkillRepository {
     public boolean exists(String name) {
         return skills.countDocuments(Filters.eq("name", name)) > 0;
     }
+
+    public void insert(String name, String displayName, String category) {
+        skills.insertOne(new Document("name", name)
+                .append("displayName", displayName)
+                .append("category", category));
+    }
+
+    public void delete(String name) {
+        skills.deleteOne(Filters.eq("name", name));
+    }
 }

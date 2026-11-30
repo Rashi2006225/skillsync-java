@@ -42,7 +42,7 @@ public class AdminOverviewTab implements Reloadable {
                 tile("Opportunities", stats.opportunities()),
                 tile("Open opportunities", stats.openOpportunities()),
                 tile("Applications", stats.applications()),
-                tile("Students selected", stats.selected()));
+                tile("Offers accepted", stats.offersAccepted()));
 
         content.getChildren().setAll(UiKit.sectionTitle("Platform overview"), tiles);
     }

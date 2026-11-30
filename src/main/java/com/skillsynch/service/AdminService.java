@@ -13,6 +13,7 @@ import com.skillsynch.repository.CompanyRepository;
 import com.skillsynch.repository.OpportunityRepository;
 import com.skillsynch.repository.UserRepository;
 import org.bson.types.ObjectId;
+import com.skillsynch.model.OfferStatus;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +23,7 @@ public class AdminService {
     /** Counts shown on the admin overview. */
     public record Stats(long students, long companies, long pendingCompanies,
                         long opportunities, long openOpportunities,
-                        long applications, long selected) {
+                        long applications, long offersAccepted) {
     }
 
     /** A company waiting for approval, with its contact email. */
@@ -49,8 +50,8 @@ public class AdminService {
                 db.getCollection("opportunities").countDocuments(
                         Filters.eq("status", OpportunityStatus.OPEN.name())),
                 db.getCollection("applications").countDocuments(),
-                db.getCollection("applications").countDocuments(
-                        Filters.eq("status", ApplicationStatus.SELECTED.name())));
+                db.getCollection("offers").countDocuments(
+                        Filters.eq("status",OfferStatus.ACCEPTED.name())));
     }
 
     // ---------------- companies ----------------
