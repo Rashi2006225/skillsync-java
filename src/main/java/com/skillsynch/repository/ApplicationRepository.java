@@ -82,4 +82,15 @@ public class ApplicationRepository {
         a.setAppliedAt(doc.getDate("appliedAt").toInstant());
         return a;
     }
+    public List<Application> findAll() {
+        List<Application> result = new ArrayList<>();
+        for (Document doc : applications.find()) {
+            result.add(toApplication(doc));
+        }
+        return result;
+    }
+
+    public void deleteByStudentId(ObjectId studentId) {
+        applications.deleteMany(Filters.eq("studentId", studentId));
+    }
 }

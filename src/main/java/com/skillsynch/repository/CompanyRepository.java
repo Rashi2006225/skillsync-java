@@ -84,4 +84,11 @@ public class CompanyRepository {
         c.setCreatedAt(doc.getDate("createdAt").toInstant());
         return c;
     }
+    public List<Company> findAll() {
+        List<Company> result = new ArrayList<>();
+        for (Document doc : companies.find()) {
+            result.add(toCompany(doc));
+        }
+        return result;
+    }
 }

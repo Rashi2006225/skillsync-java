@@ -107,4 +107,11 @@ public class OpportunityRepository {
         o.setCreatedAt(doc.getDate("createdAt").toInstant());
         return o;
     }
+    public List<Opportunity> findAll() {
+        List<Opportunity> result = new ArrayList<>();
+        for (Document doc : opportunities.find()) {
+            result.add(toOpportunity(doc));
+        }
+        return result;
+    }
 }

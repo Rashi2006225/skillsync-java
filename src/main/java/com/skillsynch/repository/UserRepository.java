@@ -56,4 +56,7 @@ public class UserRepository {
         user.setCreatedAt(doc.getDate("createdAt").toInstant());
         return user;
     }
+    public void delete(ObjectId id) {
+        users.deleteOne(Filters.eq("_id", id));
+    }
 }

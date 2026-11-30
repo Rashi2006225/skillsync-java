@@ -95,4 +95,15 @@ public class StudentRepository {
         s.setSkills(skills);
         return s;
     }
+    public List<Student> findAll() {
+        List<Student> result = new ArrayList<>();
+        for (Document doc : students.find()) {
+            result.add(toStudent(doc));
+        }
+        return result;
+    }
+
+    public void delete(ObjectId id) {
+        students.deleteOne(Filters.eq("_id", id));
+    }
 }

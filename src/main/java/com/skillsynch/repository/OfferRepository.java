@@ -95,4 +95,15 @@ public class OfferRepository {
         o.setCreatedAt(doc.getDate("createdAt").toInstant());
         return o;
     }
+    public List<Offer> findAll() {
+        List<Offer> result = new ArrayList<>();
+        for (Document doc : offers.find()) {
+            result.add(toOffer(doc));
+        }
+        return result;
+    }
+
+    public void deleteByStudentId(ObjectId studentId) {
+        offers.deleteMany(Filters.eq("studentId", studentId));
+    }
 }
